@@ -1,0 +1,85 @@
+erDiagram
+    kategorija ||--o{ lijek : "pripada"
+    kategorija {
+        int id_kategorija PK
+        varchar naziv
+        text opis
+    }
+    
+    lijek ||--o{ proizvodnja : "proizvodi_se"
+    lijek ||--o{ sastojak_lijek : "sadrzi"
+    lijek {
+        int id_lijek PK
+        varchar naziv
+        varchar oblik
+        decimal cijena
+        int id_kategorija FK
+    }
+    
+    dobavljac ||--o{ sastojak : "dobavlja"
+    dobavljac {
+        int id_dobavljac PK
+        varchar naziv
+        varchar telefon
+        varchar email
+    }
+    
+    sastojak ||--o{ sastojak_lijek : "koristi_se_u"
+    sastojak {
+        int id_sastojak PK
+        varchar naziv
+        decimal cijena_kg
+        int id_dobavljac FK
+    }
+    
+    sastojak_lijek {
+        int id_lijek PK,FK
+        int id_sastojak PK,FK
+        decimal kolicina_kg
+    }
+    
+    zaposlenik ||--o{ proizvodnja : "vodi"
+    zaposlenik ||--o{ kontrola : "kontrolira"
+    zaposlenik {
+        int id_zaposlenik PK
+        varchar ime
+        varchar prezime
+        varchar pozicija
+        decimal placa
+    }
+    
+    proizvodnja ||--o{ kontrola : "kontrolira_se"
+    proizvodnja ||--o{ skladiste : "uskladistava_se"
+    proizvodnja {
+        int id_proizvodnja PK
+        varchar broj_serije UK
+        date datum
+        int kolicina
+        enum status
+        int id_lijek FK
+        int id_zaposlenik FK
+    }
+    
+    kontrola {
+        int id_kontrola PK
+        date datum
+        enum rezultat
+        int id_proizvodnja FK
+        int id_zaposlenik FK
+    }
+    
+    lokacija ||--o{ skladiste : "nalazi_se"
+    lokacija {
+        int id_lokacija PK
+        varchar grad
+        varchar adresa
+    }
+    
+    skladiste {
+        int id_skladiste PK
+        varchar naziv
+        int kolicina
+        date datum_uskladistenja
+        int id_proizvodnja FK
+        int id_lokacija FK
+    }
